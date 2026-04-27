@@ -105,13 +105,21 @@
         "software_group": 1
       },
       {
-        "regex": "\\+OK ([\\w\\-\\.]+) ready",
+        "regex": "\\+OK ([\\w\\-\\.]+) ready\\.?",
         "type": "banner",
         "software_group": 1
+      },
+      {
+        "regex": "\\+OK\\r?\\n",
+        "type": "response"
+      },
+      {
+        "regex": "\\+OK\\s*$",
+        "type": "response"
       }
     ],
     "default_port": 110,
-    "priority": 10
+    "priority": 25
   },
   {
     "service": "IMAP",
