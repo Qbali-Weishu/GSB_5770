@@ -1,0 +1,260 @@
+[
+  {
+    "service": "HTTP",
+    "description": "超文本传输协议",
+    "patterns": [
+      {
+        "regex": "HTTP/1\\.[01] \\d{3}",
+        "type": "response"
+      },
+      {
+        "regex": "Server: ([\\w\\-\\./]+)",
+        "type": "header",
+        "version_group": 1
+      }
+    ],
+    "default_port": 80,
+    "priority": 14
+  },
+  {
+    "service": "HTTPS",
+    "description": "安全超文本传输协议",
+    "patterns": [
+      {
+        "regex": "HTTP/1\\.[01] \\d{3}",
+        "type": "response"
+      },
+      {
+        "regex": "Server: ([\\w\\-\\./]+)",
+        "type": "header",
+        "version_group": 1
+      }
+    ],
+    "default_port": 443,
+    "ssl": true
+  },
+  {
+    "service": "SSH",
+    "description": "安全外壳协议",
+    "patterns": [
+      {
+        "regex": "SSH-([\\d\\.]+)-OpenSSH_([\\w\\-\\.]+)",
+        "type": "banner",
+        "version_group": 2,
+        "software_group": 2
+      },
+      {
+        "regex": "SSH-([\\d\\.]+)-([\\w\\-\\.]+)",
+        "type": "banner",
+        "version_group": 2,
+        "software_group": 2
+      }
+    ],
+    "default_port": 22,
+    "priority": 20
+  },
+  {
+    "service": "FTP",
+    "description": "文件传输协议",
+    "patterns": [
+      {
+        "regex": "220.*FTP",
+        "type": "banner"
+      },
+      {
+        "regex": "220 ([\\w\\-\\.]+) FTP server",
+        "type": "banner",
+        "software_group": 1
+      },
+      {
+        "regex": "220 \\(([\\w\\-\\d\\.]+)\\)",
+        "type": "banner",
+        "software_group": 1
+      }
+    ],
+    "default_port": 21,
+    "priority": 18
+  },
+  {
+    "service": "SMTP",
+    "description": "简单邮件传输协议",
+    "patterns": [
+      {
+        "regex": "220.*SMTP",
+        "type": "banner"
+      },
+      {
+        "regex": "220 ([\\w\\-\\.]+) ESMTP",
+        "type": "banner",
+        "software_group": 1
+      }
+    ],
+    "default_port": 25
+  },
+  {
+    "service": "POP3",
+    "description": "邮局协议版本3",
+    "patterns": [
+      {
+        "regex": "\\+OK.*POP3",
+        "type": "banner"
+      },
+      {
+        "regex": "\\+OK ([\\w\\-\\.]+) POP3 server",
+        "type": "banner",
+        "software_group": 1
+      },
+      {
+        "regex": "\\+OK ([\\w\\-\\.]+) ready\\.?",
+        "type": "banner",
+        "software_group": 1
+      },
+      {
+        "regex": "\\+OK\\r?\\n",
+        "type": "response"
+      },
+      {
+        "regex": "\\+OK\\s*$",
+        "type": "response"
+      }
+    ],
+    "default_port": 110,
+    "priority": 25
+  },
+  {
+    "service": "IMAP",
+    "description": "互联网邮件访问协议",
+    "patterns": [
+      {
+        "regex": "\\* OK.*IMAP",
+        "type": "banner"
+      },
+      {
+        "regex": "\\* OK ([\\w\\-\\.]+) IMAP",
+        "type": "banner",
+        "software_group": 1
+      }
+    ],
+    "default_port": 143
+  },
+  {
+    "service": "MySQL",
+    "description": "MySQL数据库",
+    "patterns": [
+      {
+        "regex": "^\\x0a",
+        "type": "binary"
+      },
+      {
+        "regex": "([\\d\\.]+)-log",
+        "type": "banner",
+        "version_group": 1
+      }
+    ],
+    "default_port": 3306
+  },
+  {
+    "service": "Redis",
+    "description": "Redis键值存储",
+    "patterns": [
+      {
+        "regex": "\\-ERR",
+        "type": "response"
+      },
+      {
+        "regex": "\\+OK",
+        "type": "response"
+      },
+      {
+        "regex": "\\+PONG",
+        "type": "response"
+      },
+      {
+        "regex": "redis_version:([\\d\\.]+)",
+        "type": "response",
+        "version_group": 1
+      }
+    ],
+    "default_port": 6379,
+    "priority": 16
+  },
+  {
+    "service": "MongoDB",
+    "description": "MongoDB文档数据库",
+    "patterns": [
+      {
+        "regex": "MongoDB",
+        "type": "response"
+      }
+    ],
+    "default_port": 27017
+  },
+  {
+    "service": "Telnet",
+    "description": "远程登录协议",
+    "patterns": [
+      {
+        "regex": "Welcome to",
+        "type": "banner"
+      },
+      {
+        "regex": "Telnet",
+        "type": "banner"
+      }
+    ],
+    "default_port": 23
+  },
+  {
+    "service": "DNS",
+    "description": "域名系统",
+    "patterns": [
+      {
+        "regex": "^\\x00\\x00\\x80\\x00",
+        "type": "udp",
+        "default_version": "5.0"
+      }
+    ],
+    "default_port": 53,
+    "udp": true
+  },
+  {
+    "service": "PostgreSQL",
+    "description": "PostgreSQL数据库",
+    "patterns": [
+      {
+        "regex": "E",
+        "type": "response"
+      }
+    ],
+    "default_port": 5432
+  },
+  {
+    "service": "VNC",
+    "description": "虚拟网络计算",
+    "patterns": [
+      {
+        "regex": "RFB ([\\d\\.]+)",
+        "type": "banner",
+        "version_group": 1
+      }
+    ],
+    "default_port": 5900,
+    "priority": 15
+  },
+  {
+    "service": "HTTP Proxy",
+    "description": "HTTP代理服务器",
+    "patterns": [
+      {
+        "regex": "HTTP/1\\.[01] \\d{3}",
+        "type": "response"
+      },
+      {
+        "regex": "Via:.*proxy",
+        "type": "header"
+      }
+    ],
+    "default_port": 8080,
+    "priority": 12
+  }
+]
